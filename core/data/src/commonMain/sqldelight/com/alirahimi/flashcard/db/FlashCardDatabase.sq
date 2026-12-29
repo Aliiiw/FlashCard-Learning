@@ -1,0 +1,146 @@
+CREATE TABLE deckEntity (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    frontLanguage TEXT NOT NULL DEFAULT 'EN',
+    backLanguage TEXT NOT NULL DEFAULT 'FA',
+    description TEXT NOT NULL DEFAULT '',
+    isBuiltIn INTEGER NOT NULL DEFAULT 0,
+    createdAtEpochMs INTEGER NOT NULL DEFAULT 0
+);
+
+INSERT OR IGNORE INTO deckEntity (id, name, frontLanguage, backLanguage, description, isBuiltIn, createdAtEpochMs)
+VALUES (1, 'My Vocabulary', 'EN', 'FA', 'Personal vocabulary deck', 1, 0);
+
+CREATE TABLE cardEntity (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    deckId INTEGER NOT NULL DEFAULT 1,
+    front TEXT NOT NULL,
+    back TEXT NOT NULL,
+    language TEXT NOT NULL,
+    box INTEGER NOT NULL,
+    nextReviewTimeEpochMs INTEGER NOT NULL,
+    createdAtEpochMs INTEGER NOT NULL,
+    cardType TEXT NOT NULL,
+    phonetic TEXT NOT NULL DEFAULT '',
+    exampleSentence TEXT NOT NULL DEFAULT '',
+    notes TEXT NOT NULL DEFAULT '',
+    easeFactor REAL NOT NULL DEFAULT 2.5,
+    intervalDays INTEGER NOT NULL DEFAULT 1,
+    repetitions INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE reviewLogEntity (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    cardId INTEGER NOT NULL,
+    deckId INTEGER NOT NULL DEFAULT 1,
+    isCorrect INTEGER NOT NULL,
+    rating TEXT NOT NULL,
+    reviewedAtEpochMs INTEGER NOT NULL
+);
+
+CREATE INDEX idx_card_deck ON cardEntity(deckId);
+CREATE INDEX idx_card_next_review ON cardEntity(nextReviewTimeEpochMs);
+CREATE INDEX idx_review_log_time ON reviewLogEntity(reviewedAtEpochMs);
+
+-- Deck queries
+selectAllDecks:
+SELECT * FROM deckEntity ORDER BY id ASC;
+
+selectDeckById:
+SELECT * FROM deckEntity WHERE id = :id;
+
+insertDeck:
+INSERT INTO deckEntity (name, frontLanguage, backLanguage, description, isBuiltIn, createdAtEpochMs)
+VALUES (?, ?, ?, ?, ?, ?);
+
+lastInsertedRowId:
+SELECT last_insert_rowid();
+
+updateDeck:
+UPDATE deckEntity
+SET name = :name,
+    frontLanguage = :frontLanguage,
+    backLanguage = :backLanguage,
+    description = :description
+WHERE id = :id;
+
+deleteDeck:
+DELETE FROM deckEntity WHERE id = :id;
+
+deleteCardsByDeck:
+DELETE FROM cardEntity WHERE deckId = :deckId;
+
+-- Card queries
+selectAllCards:
+SELECT * FROM cardEntity ORDER BY createdAtEpochMs DESC;
+
+selectCardsByDeck:
+SELECT * FROM cardEntity WHERE deckId = :deckId ORDER BY createdAtEpochMs DESC;
+
+selectCardsForReview:
+SELECT * FROM cardEntity
+WHERE nextReviewTimeEpochMs <= :currentTime
+ORDER BY nextReviewTimeEpochMs ASC;
+
+selectCardsForReviewByDeck:
+SELECT * FROM cardEntity
+WHERE deckId = :deckId AND nextReviewTimeEpochMs <= :currentTime
+ORDER BY nextReviewTimeEpochMs ASC;
+
+selectCardById:
+SELECT * FROM cardEntity
+WHERE id = :id;
+
+insertCard:
+INSERT INTO cardEntity (
+    deckId, front, back, language, box, nextReviewTimeEpochMs,
+    createdAtEpochMs, cardType, phonetic, exampleSentence, notes,
+    easeFactor, intervalDays, repetitions
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateCard:
+UPDATE cardEntity
+SET deckId = :deckId,
+    front = :front,
+    back = :back,
+    language = :language,
+    cardType = :cardType,
+    phonetic = :phonetic,
+    exampleSentence = :exampleSentence,
+    notes = :notes
+WHERE id = :id;
+
+updateCardReview:
+UPDATE cardEntity
+SET box = :box, nextReviewTimeEpochMs = :nextReviewTimeEpochMs
+WHERE id = :id;
+
+updateCardSpacedRepetition:
+UPDATE cardEntity
+SET box = :box,
+    nextReviewTimeEpochMs = :nextReviewTimeEpochMs,
+    easeFactor = :easeFactor,
+    intervalDays = :intervalDays,
+    repetitions = :repetitions
+WHERE id = :id;
+
+deleteCard:
+DELETE FROM cardEntity
+WHERE id = :id;
+
+clearDatabase:
+DELETE FROM cardEntity;
+
+-- Review log queries
+insertReviewLog:
+INSERT INTO reviewLogEntity (cardId, deckId, isCorrect, rating, reviewedAtEpochMs)
+VALUES (?, ?, ?, ?, ?);
+
+selectAllReviewLogs:
+SELECT * FROM reviewLogEntity ORDER BY reviewedAtEpochMs ASC;
+
+selectReviewLogsSince:
+SELECT * FROM reviewLogEntity
+WHERE reviewedAtEpochMs >= :sinceEpochMs
+ORDER BY reviewedAtEpochMs ASC;

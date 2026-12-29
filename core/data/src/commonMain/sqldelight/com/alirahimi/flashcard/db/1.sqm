@@ -1,0 +1,33 @@
+CREATE TABLE IF NOT EXISTS deckEntity (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    frontLanguage TEXT NOT NULL DEFAULT 'EN',
+    backLanguage TEXT NOT NULL DEFAULT 'FA',
+    description TEXT NOT NULL DEFAULT '',
+    isBuiltIn INTEGER NOT NULL DEFAULT 0,
+    createdAtEpochMs INTEGER NOT NULL DEFAULT 0
+);
+
+INSERT OR IGNORE INTO deckEntity (id, name, frontLanguage, backLanguage, description, isBuiltIn, createdAtEpochMs)
+VALUES (1, 'My Vocabulary', 'EN', 'FA', 'Personal vocabulary deck', 1, 0);
+
+ALTER TABLE cardEntity ADD COLUMN deckId INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE cardEntity ADD COLUMN phonetic TEXT NOT NULL DEFAULT '';
+ALTER TABLE cardEntity ADD COLUMN exampleSentence TEXT NOT NULL DEFAULT '';
+ALTER TABLE cardEntity ADD COLUMN notes TEXT NOT NULL DEFAULT '';
+ALTER TABLE cardEntity ADD COLUMN easeFactor REAL NOT NULL DEFAULT 2.5;
+ALTER TABLE cardEntity ADD COLUMN intervalDays INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE cardEntity ADD COLUMN repetitions INTEGER NOT NULL DEFAULT 0;
+
+CREATE TABLE IF NOT EXISTS reviewLogEntity (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    cardId INTEGER NOT NULL,
+    deckId INTEGER NOT NULL DEFAULT 1,
+    isCorrect INTEGER NOT NULL,
+    rating TEXT NOT NULL,
+    reviewedAtEpochMs INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_card_deck ON cardEntity(deckId);
+CREATE INDEX IF NOT EXISTS idx_card_next_review ON cardEntity(nextReviewTimeEpochMs);
+CREATE INDEX IF NOT EXISTS idx_review_log_time ON reviewLogEntity(reviewedAtEpochMs);

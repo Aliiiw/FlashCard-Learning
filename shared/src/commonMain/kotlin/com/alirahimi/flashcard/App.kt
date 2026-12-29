@@ -12,10 +12,14 @@ import com.alirahimi.flashcard.feature.cards.presentation.navigation.CardListRou
 import com.alirahimi.flashcard.feature.cards.presentation.navigation.cardsGraph
 import com.alirahimi.flashcard.feature.dashboard.presentation.navigation.DashboardRoute
 import com.alirahimi.flashcard.feature.dashboard.presentation.navigation.dashboardGraph
+import com.alirahimi.flashcard.feature.decks.presentation.navigation.DecksRoute
+import com.alirahimi.flashcard.feature.decks.presentation.navigation.decksGraph
 import com.alirahimi.flashcard.feature.importcards.presentation.navigation.ImportRoute
 import com.alirahimi.flashcard.feature.importcards.presentation.navigation.importGraph
 import com.alirahimi.flashcard.feature.review.presentation.navigation.ReviewRoute
 import com.alirahimi.flashcard.feature.review.presentation.navigation.reviewGraph
+import com.alirahimi.flashcard.feature.settings.presentation.navigation.SettingsRoute
+import com.alirahimi.flashcard.feature.settings.presentation.navigation.settingsGraph
 import org.koin.compose.koinInject
 
 @Composable
@@ -32,17 +36,26 @@ fun App() {
         ) {
             dashboardGraph(
                 onStartReview = { navController.navigate(ReviewRoute) },
-                onNavigateToAddCard = { navController.navigate(AddCardRoute) },
+                onNavigateToAddCard = { navController.navigate(AddCardRoute()) },
                 onNavigateToCardList = { navController.navigate(CardListRoute) },
-                onNavigateToImport = { navController.navigate(ImportRoute) }
+                onNavigateToImport = { navController.navigate(ImportRoute) },
+                onNavigateToDecks = { navController.navigate(DecksRoute) },
+                onNavigateToSettings = { navController.navigate(SettingsRoute) }
+            )
+            decksGraph(
+                onNavigateBack = { navController.popBackStack() }
             )
             cardsGraph(
+                navController = navController,
                 onNavigateBack = { navController.popBackStack() }
             )
             reviewGraph(
                 onNavigateBack = { navController.popBackStack() }
             )
             importGraph(
+                onNavigateBack = { navController.popBackStack() }
+            )
+            settingsGraph(
                 onNavigateBack = { navController.popBackStack() }
             )
         }

@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_title">Leitner Box</string>
+    <string name="error_disk_full">Storage is full. Free up space and try again.</string>
+    <string name="error_not_found">The requested item could not be found.</string>
+    <string name="error_no_internet">No internet connection. Please check your network.</string>
+    <string name="error_server">Server error occurred. Please try again later.</string>
+    <string name="error_unauthorized">You are not authorized to perform this action.</string>
+    <string name="error_unknown">An unexpected error occurred.</string>
+    <string name="error_empty_front">Please enter a word or phrase.</string>
+    <string name="error_empty_back">Please enter a translation.</string>
+    <string name="error_import_empty">Please paste text or select a file to import.</string>
+    <string name="error_import_no_valid_lines">No valid word pairs were found. Use format: word -&gt; translation or tab-separated.</string>
+    <string name="error_import_anki_invalid">Could not read the Anki (.apkg) file. Make sure it is a valid Anki deck package.</string>
+    <string name="error_empty_deck_name">Please enter a deck name.</string>
+    <string name="cd_delete_card">Delete flashcard</string>
+    <string name="cd_edit_card">Edit flashcard</string>
+    <string name="cd_speak_word">Pronounce word</string>
+    <string name="cd_theme_settings">Open theme settings</string>
+    <string name="cd_import_cards">Open import and export</string>
+    <string name="cd_decks">Manage decks</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_select_custom_color">Select custom theme color %1$s</string>
+    <string name="due_for_review">Due for Review</string>
+    <string name="start_review_session">Start Review Session</string>
+    <string name="add_card">Add Card</string>
+    <string name="word_list">Word List</string>
+    <string name="decks_title">Decks</string>
+    <string name="settings_title">Settings</string>
+    <string name="streak_days_label">Streak</string>
+    <string name="reviewed_today_label">Today</string>
+    <string name="accuracy_label">Accuracy</string>
+    <string name="all_decks">All Decks</string>
+    <string name="empty_deck_title">No flashcards yet</string>
+    <string name="empty_deck_subtitle">Add your own words or import an Anki (.apkg / .tsv) deck to start learning.</string>
+    <string name="back_label">Back</string>
+    <string name="quit_label">Quit</string>
+</resources>

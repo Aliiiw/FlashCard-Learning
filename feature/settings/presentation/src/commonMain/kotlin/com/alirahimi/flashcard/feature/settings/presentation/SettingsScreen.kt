@@ -304,12 +304,14 @@ fun SettingsScreen(
                                 containerColor = Color(0xFFF59E0B),
                                 modifier = Modifier.fillMaxWidth()
                             )
-                            OutlinedButton(
-                                onClick = { onAction(SettingsAction.OnOpenExternalUrl(state.supportLinks.githubSponsorsUrl)) },
-                                shape = RoundedCornerShape(10.dp),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text("❤️ GitHub Sponsors", maxLines = 1)
+                            state.supportLinks.githubSponsorsUrl?.takeIf { it.isNotBlank() }?.let { sponsorsUrl ->
+                                OutlinedButton(
+                                    onClick = { onAction(SettingsAction.OnOpenExternalUrl(sponsorsUrl)) },
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text("❤️ GitHub Sponsors", maxLines = 1)
+                                }
                             }
                         } else {
                             if (state.entitlements.isPro) {

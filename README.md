@@ -4,12 +4,16 @@ An **offline-first, open-core** spaced repetition flashcard application built wi
 
 ---
 
+## Install & Use
+
+- **iPhone / iPad / Web (Offline PWA — No App Store needed):** Open [flashcard.alirahimi.dev](https://flashcard.alirahimi.dev) in Safari → **Share ⎋ → Add to Home Screen**.
+- **Android (Google Play & Open-Source FOSS):** `com.alirahimi.flashcard`
+
 ## Support This Open-Source Project
 
-The `foss` flavor is **100% open-source with zero ads and zero trackers**. If this project helps you learn or build with KMP, you can support ongoing development:
+The `foss` Android edition and the iOS/Web PWA are **100% free, offline-first, and ad-free**. If this project helps you learn, you can support ongoing development:
 
 - ☕ [Buy Me a Coffee](https://buymeacoffee.com/aliiiw)
-- ❤️ [GitHub Sponsors](https://github.com/sponsors/Aliiiw)
 
 ---
 

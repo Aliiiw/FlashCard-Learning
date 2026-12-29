@@ -108,7 +108,7 @@ class PlayAdManager(
         mainHandler.post {
             RewardedAd.load(
                 context,
-                BuildConfig.ADMOB_REWARDED_UNIT_ID,
+                effectiveRewardedAdUnitId(),
                 AdRequest.Builder().build(),
                 object : RewardedAdLoadCallback() {
                     override fun onAdLoaded(ad: RewardedAd) {
@@ -185,7 +185,7 @@ class AdMobBannerAdRenderer : BannerAdRenderer {
                 val metrics = ctx.resources.displayMetrics
                 val adWidthDp = (metrics.widthPixels / metrics.density).toInt().coerceAtLeast(320)
                 AdView(ctx).apply {
-                    adUnitId = BuildConfig.ADMOB_BANNER_UNIT_ID
+                    adUnitId = effectiveBannerAdUnitId()
                     setAdSize(
                         AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(ctx, adWidthDp)
                     )
@@ -195,3 +195,12 @@ class AdMobBannerAdRenderer : BannerAdRenderer {
         )
     }
 }
+
+private const val GOOGLE_TEST_BANNER_ID = "ca-app-pub-3940256099942544/9214589741"
+private const val GOOGLE_TEST_REWARDED_ID = "ca-app-pub-3940256099942544/5224354917"
+
+private fun effectiveBannerAdUnitId(): String =
+    if (BuildConfig.DEBUG) GOOGLE_TEST_BANNER_ID else BuildConfig.ADMOB_BANNER_UNIT_ID
+
+private fun effectiveRewardedAdUnitId(): String =
+    if (BuildConfig.DEBUG) GOOGLE_TEST_REWARDED_ID else BuildConfig.ADMOB_REWARDED_UNIT_ID

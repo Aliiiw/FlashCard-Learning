@@ -21,7 +21,8 @@ data class PurchaseEntitlements(
 
 data class SupportLinks(
     val buyMeACoffeeUrl: String = "https://buymeacoffee.com/aliiiw",
-    val githubSponsorsUrl: String = "https://github.com/sponsors/Aliiiw",
+    val githubSponsorsUrl: String? = null,
     val githubRepoUrl: String = "https://github.com/Aliiiw/FlashCard-Learning",
-    val privacyPolicyUrl: String = "https://aliiiw.github.io/FlashCard-Learning/privacy-policy.html"
+    val privacyPolicyUrl: String = "https://flashcard.alirahimi.dev/privacy-policy.html",
+    val webPwaUrl: String = "https://flashcard.alirahimi.dev/"
 )

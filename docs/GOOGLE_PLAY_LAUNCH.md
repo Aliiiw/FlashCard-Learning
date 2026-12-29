@@ -49,7 +49,10 @@ Create these exact Product IDs (matching `SupportProduct` in `:core:domain`):
 1. Create an Android app in [Google AdMob](https://admob.google.com) and link it to `com.alirahimi.flashcard`.
 2. Create 2 Ad Units: **Banner** and **Rewarded**.
 3. In AdMob → **Privacy & messaging → European regulations (GDPR)**, create and publish a consent message (the app already integrates Google UMP SDK automatically in the `play` flavor!).
-4. Enable GitHub Pages on `docs/` so `https://aliiiw.github.io/FlashCard-Learning/privacy-policy.html` is live, and publish `app-ads.txt` on the root of your developer website domain.
+4. Enable **GitHub Pages** on `Aliiiw/FlashCard-Learning` (Settings → Pages → Source: **GitHub Actions**), add a DNS record on `alirahimi.dev` (`CNAME` `flashcard` → `aliiiw.github.io`), and set Custom Domain to `flashcard.alirahimi.dev` with **Enforce HTTPS**. This automatically serves:
+   - iOS & Web PWA: `https://flashcard.alirahimi.dev/`
+   - Privacy Policy (for Google Play & AdMob): `https://flashcard.alirahimi.dev/privacy-policy.html`
+   - Also host `app-ads.txt` at the root of `https://alirahimi.dev/app-ads.txt`.
 
 ---
 

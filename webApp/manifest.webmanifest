@@ -1,0 +1,26 @@
+{
+  "name": "Leitner Box — FlashCard Learning",
+  "short_name": "Leitner Box",
+  "description": "Offline-first spaced repetition flashcards (Leitner 5-Box & SM-2/Anki) with TTS pronunciation and Anki TSV/JSON import & export.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F111A",
+  "theme_color": "#0F111A",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
